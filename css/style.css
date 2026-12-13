@@ -1,0 +1,652 @@
+/* =========================================================
+   Portfólio – Pedro Henrique Sardela Correa
+   Folha de estilo única, usada pelas 4 páginas do site.
+   CSS3 puro, sem frameworks.
+   ========================================================= */
+
+/* ---------- 1. Variáveis de tema ----------
+   As cores ficam em variáveis CSS. O tema escuro é o padrão;
+   o JavaScript adiciona a classe "tema-claro" no <html> para
+   trocar todas as cores de uma vez. */
+:root {
+  --fundo: #0e1116;
+  --fundo-2: #161b22;
+  --cartao: #1b212b;
+  --borda: #2b3340;
+  --texto: #e6e9ef;
+  --texto-suave: #9aa4b2;
+  --destaque: #2fd47b;        /* verde "terminal" */
+  --destaque-2: #4aa8ff;      /* azul de apoio */
+  --erro: #ff6b6b;
+  --sombra: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --raio: 12px;
+  --largura-max: 1080px;
+  --altura-menu: 64px;
+  --fonte: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --fonte-mono: "Cascadia Code", Consolas, "Courier New", monospace;
+}
+
+:root.tema-claro {
+  --fundo: #f5f7fa;
+  --fundo-2: #ffffff;
+  --cartao: #ffffff;
+  --borda: #dde2ea;
+  --texto: #1a1f29;
+  --texto-suave: #5b6576;
+  --destaque: #0f9d58;
+  --destaque-2: #1f6fd1;
+  --erro: #d93636;
+  --sombra: 0 6px 18px rgba(20, 30, 50, 0.08);
+}
+
+/* ---------- 2. Reset básico ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--fonte);
+  background: var(--fundo);
+  color: var(--texto);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  /* espaço para o menu fixo não cobrir o conteúdo */
+  padding-top: var(--altura-menu);
+  transition: background 0.3s, color 0.3s;
+}
+
+a {
+  color: var(--destaque-2);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ---------- 3. Cabeçalho e menu fixo ---------- */
+.cabecalho {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--altura-menu);
+  background: var(--fundo-2);
+  border-bottom: 1px solid var(--borda);
+  z-index: 100;
+}
+
+.cabecalho__conteudo {
+  max-width: var(--largura-max);
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.logo {
+  font-family: var(--fonte-mono);
+  font-weight: 700;
+  color: var(--texto);
+  font-size: 1.05rem;
+}
+
+.logo span {
+  color: var(--destaque);
+}
+
+.logo:hover {
+  text-decoration: none;
+}
+
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  list-style: none;
+}
+
+.menu a {
+  display: block;
+  padding: 8px 14px;
+  border-radius: 8px;
+  color: var(--texto-suave);
+  font-weight: 500;
+}
+
+.menu a:hover {
+  color: var(--texto);
+  background: var(--cartao);
+  text-decoration: none;
+}
+
+/* item da página atual (classe aplicada pelo JavaScript) */
+.menu a.ativo {
+  color: var(--fundo);
+  background: var(--destaque);
+}
+
+.acoes {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* botões redondos do tema e do menu mobile */
+.botao-icone {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--borda);
+  background: var(--cartao);
+  color: var(--texto);
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.botao-icone:hover {
+  border-color: var(--destaque);
+}
+
+/* botão "hambúrguer": só aparece em telas pequenas */
+.botao-menu {
+  display: none;
+}
+
+/* ---------- 4. Estrutura geral das páginas ---------- */
+main {
+  flex: 1;
+  width: 100%;
+  max-width: var(--largura-max);
+  margin: 0 auto;
+  padding: 48px 20px 64px;
+}
+
+.titulo-pagina {
+  font-size: 2rem;
+  margin-bottom: 8px;
+}
+
+.titulo-pagina::before {
+  content: "> ";
+  color: var(--destaque);
+  font-family: var(--fonte-mono);
+}
+
+.subtitulo {
+  color: var(--texto-suave);
+  margin-bottom: 32px;
+}
+
+h2 {
+  font-size: 1.35rem;
+  margin: 40px 0 16px;
+}
+
+h3 {
+  font-size: 1.1rem;
+  margin-bottom: 6px;
+}
+
+.cartao {
+  background: var(--cartao);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  padding: 24px;
+  box-shadow: var(--sombra);
+}
+
+.grade {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.etiqueta {
+  display: inline-block;
+  font-family: var(--fonte-mono);
+  font-size: 0.8rem;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--borda);
+  color: var(--texto-suave);
+  margin: 4px 6px 0 0;
+}
+
+.lista-etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.texto-suave {
+  color: var(--texto-suave);
+}
+
+.botao {
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: 1px solid var(--destaque);
+  background: var(--destaque);
+  color: #0b0e13;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.botao:hover {
+  filter: brightness(1.1);
+  text-decoration: none;
+}
+
+.botao--contorno {
+  background: transparent;
+  color: var(--destaque);
+}
+
+/* ---------- 5. Página "Sobre mim" ---------- */
+.apresentacao {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+/* avatar com as iniciais (dispensa foto) */
+.avatar {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--fonte-mono);
+  font-size: 4rem;
+  font-weight: 700;
+  color: var(--destaque);
+  background: var(--cartao);
+  border: 3px solid var(--destaque);
+  box-shadow: var(--sombra);
+}
+
+.apresentacao h1 {
+  font-size: 2.3rem;
+  line-height: 1.2;
+}
+
+.cargo {
+  font-family: var(--fonte-mono);
+  color: var(--destaque);
+  margin: 8px 0 16px;
+}
+
+/* efeito de cursor piscando no texto digitado pelo JS */
+.digitando::after {
+  content: "_";
+  animation: piscar 1s steps(1) infinite;
+}
+
+@keyframes piscar {
+  50% {
+    opacity: 0;
+  }
+}
+
+.dados-pessoais {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 16px 0 24px;
+  color: var(--texto-suave);
+}
+
+.botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* experiência: linha do tempo */
+.linha-tempo {
+  border-left: 2px solid var(--borda);
+  padding-left: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.linha-tempo .cartao {
+  position: relative;
+}
+
+.linha-tempo .cartao::before {
+  content: "";
+  position: absolute;
+  left: -32px;
+  top: 28px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--destaque);
+  border: 3px solid var(--fundo);
+}
+
+.periodo {
+  font-family: var(--fonte-mono);
+  font-size: 0.85rem;
+  color: var(--destaque-2);
+}
+
+.cartao ul {
+  margin: 12px 0 0 18px;
+}
+
+.cartao li + li {
+  margin-top: 6px;
+}
+
+/* conteúdo que abre/fecha (botão "ver mais") */
+.oculto {
+  display: none;
+}
+
+.botao-texto {
+  background: none;
+  border: none;
+  color: var(--destaque-2);
+  cursor: pointer;
+  font: inherit;
+  margin-top: 12px;
+  padding: 0;
+}
+
+.icone-hobby {
+  font-size: 1.8rem;
+  margin-bottom: 8px;
+}
+
+/* ---------- 6. Página "Formação" ---------- */
+.nivel {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--borda);
+  overflow: hidden;
+  margin-top: 10px;
+}
+
+.nivel__barra {
+  height: 100%;
+  width: 0; /* o JavaScript anima até o valor do data-nivel */
+  background: linear-gradient(90deg, var(--destaque), var(--destaque-2));
+  transition: width 1.2s ease;
+}
+
+.status {
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 2px 10px;
+  border-radius: 999px;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
+.status--andamento {
+  color: var(--destaque-2);
+  border: 1px solid var(--destaque-2);
+}
+
+.status--concluido {
+  color: var(--destaque);
+  border: 1px solid var(--destaque);
+}
+
+/* ---------- 7. Página "Portfólio" ---------- */
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.filtro {
+  padding: 6px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--borda);
+  background: var(--cartao);
+  color: var(--texto-suave);
+  cursor: pointer;
+  font: inherit;
+}
+
+.filtro.ativo,
+.filtro:hover {
+  border-color: var(--destaque);
+  color: var(--destaque);
+}
+
+.projeto {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s;
+}
+
+.projeto:hover {
+  transform: translateY(-4px);
+}
+
+.projeto p {
+  flex: 1;
+  margin: 8px 0 12px;
+  color: var(--texto-suave);
+}
+
+.projeto__links {
+  display: flex;
+  gap: 16px;
+  margin-top: 16px;
+  font-weight: 600;
+}
+
+/* ---------- 8. Página "Contato" ---------- */
+.contato {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.lista-contato {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.lista-contato strong {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+  font-weight: 500;
+}
+
+.campo {
+  margin-bottom: 18px;
+}
+
+.campo label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.campo input,
+.campo textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--borda);
+  background: var(--fundo);
+  color: var(--texto);
+  font: inherit;
+}
+
+.campo textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+.campo input:focus,
+.campo textarea:focus {
+  outline: none;
+  border-color: var(--destaque-2);
+}
+
+/* estado de erro aplicado pelo JavaScript */
+.campo.invalido input,
+.campo.invalido textarea {
+  border-color: var(--erro);
+}
+
+.mensagem-erro {
+  display: block;
+  min-height: 1.2em;
+  margin-top: 4px;
+  font-size: 0.85rem;
+  color: var(--erro);
+}
+
+.contador {
+  float: right;
+  font-size: 0.8rem;
+  color: var(--texto-suave);
+  font-weight: 400;
+}
+
+/* ---------- 9. Modal de confirmação ---------- */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 200;
+}
+
+.modal.aberto {
+  display: flex;
+}
+
+.modal__caixa {
+  max-width: 420px;
+  width: 100%;
+  text-align: center;
+  animation: surgir 0.25s ease;
+}
+
+.modal__icone {
+  font-size: 3rem;
+  color: var(--destaque);
+}
+
+.modal__caixa p {
+  margin: 8px 0 20px;
+  color: var(--texto-suave);
+}
+
+@keyframes surgir {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* ---------- 10. Rodapé ---------- */
+.rodape {
+  border-top: 1px solid var(--borda);
+  background: var(--fundo-2);
+  padding: 20px;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--texto-suave);
+}
+
+/* ---------- 11. Responsividade ----------
+   Abaixo de 760px o menu vira uma lista suspensa,
+   aberta e fechada pelo botão hambúrguer (JavaScript). */
+@media (max-width: 760px) {
+  .botao-menu {
+    display: inline-flex;
+  }
+
+  .menu {
+    position: absolute;
+    top: var(--altura-menu);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 8px 12px 16px;
+    background: var(--fundo-2);
+    border-bottom: 1px solid var(--borda);
+    display: none;
+  }
+
+  .menu.aberto {
+    display: flex;
+  }
+
+  .menu a {
+    padding: 12px 14px;
+  }
+
+  .apresentacao,
+  .contato {
+    grid-template-columns: 1fr;
+  }
+
+  .avatar {
+    width: 150px;
+    height: 150px;
+    font-size: 2.8rem;
+    margin: 0 auto;
+  }
+
+  .apresentacao h1 {
+    font-size: 1.8rem;
+  }
+
+  .titulo-pagina {
+    font-size: 1.6rem;
+  }
+}

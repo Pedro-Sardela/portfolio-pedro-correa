@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Entre em contato com Pedro Henrique Sardela Correa.">
+  <title>Contato | Pedro Correa</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Cabeçalho com o menu fixo, igual em todas as páginas -->
+  <header class="cabecalho">
+    <div class="cabecalho__conteudo">
+      <a href="index.html" class="logo">pedro<span>@</span>correa:~$</a>
+
+      <nav aria-label="Menu principal">
+        <ul class="menu" id="menu">
+          <li><a href="index.html">Sobre mim</a></li>
+          <li><a href="formacao.html">Formação</a></li>
+          <li><a href="portfolio.html">Portfólio</a></li>
+          <li><a href="contato.html">Contato</a></li>
+        </ul>
+      </nav>
+
+      <div class="acoes">
+        <button class="botao-icone" id="botao-tema" type="button" aria-label="Alternar tema">☀️</button>
+        <button class="botao-icone botao-menu" id="botao-menu" type="button" aria-label="Abrir menu" aria-controls="menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <h1 class="titulo-pagina">Contato</h1>
+    <p class="subtitulo">Vamos conversar sobre segurança, oportunidades ou projetos.</p>
+
+    <div class="contato">
+      <!-- Canais de contato diretos -->
+      <aside class="cartao">
+        <h3>Onde me encontrar</h3>
+        <ul class="lista-contato">
+          <li><strong>E-mail</strong>
+            <a href="mailto:pedrohenriquecorreaaa@gmail.com">pedrohenriquecorreaaa@gmail.com</a></li>
+          <li><strong>LinkedIn</strong>
+            <a href="https://www.linkedin.com/in/pedro-correa-b05426340" target="_blank" rel="noopener noreferrer">linkedin.com/in/pedro-correa-b05426340</a></li>
+          <li><strong>GitHub</strong>
+            <a href="https://github.com/Pedro-Sardela" target="_blank" rel="noopener noreferrer">github.com/Pedro-Sardela</a></li>
+          <li><strong>Localização</strong> Votorantim – SP, Brasil</li>
+        </ul>
+      </aside>
+
+      <!-- Formulário: "novalidate" desliga a validação do navegador,
+           pois a validação é feita em JavaScript (js/script.js).
+           O envio é apenas simulado. -->
+      <form class="cartao" id="form-contato" novalidate>
+        <div class="campo">
+          <label for="nome">Nome</label>
+          <input type="text" id="nome" name="nome" placeholder="Seu nome" autocomplete="name">
+          <span class="mensagem-erro" aria-live="polite"></span>
+        </div>
+
+        <div class="campo">
+          <label for="email">E-mail</label>
+          <input type="email" id="email" name="email" placeholder="usuario@dominio.com" autocomplete="email">
+          <span class="mensagem-erro" aria-live="polite"></span>
+        </div>
+
+        <div class="campo">
+          <label for="mensagem">Mensagem <span class="contador" id="contador">0/500</span></label>
+          <textarea id="mensagem" name="mensagem" maxlength="500" placeholder="Escreva sua mensagem"></textarea>
+          <span class="mensagem-erro" aria-live="polite"></span>
+        </div>
+
+        <button class="botao" type="submit">Enviar mensagem</button>
+      </form>
+    </div>
+  </main>
+
+  <!-- Modal exibido após o envio simulado -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+    <div class="cartao modal__caixa">
+      <div class="modal__icone" aria-hidden="true">✔</div>
+      <h3 id="modal-titulo">Mensagem enviada com sucesso!</h3>
+      <p id="modal-texto"></p>
+      <button class="botao" id="modal-fechar" type="button">Fechar</button>
+    </div>
+  </div>
+
+  <footer class="rodape">
+    <p>© <span id="ano">2026</span> Pedro Henrique Sardela Correa · Feito com HTML5, CSS3 e JavaScript</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

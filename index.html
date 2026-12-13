@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfólio de Pedro Henrique Sardela Correa – Segurança da Informação, Application Security e Red Team.">
+  <title>Sobre mim | Pedro Correa</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Cabeçalho com o menu fixo, igual em todas as páginas -->
+  <header class="cabecalho">
+    <div class="cabecalho__conteudo">
+      <a href="index.html" class="logo">pedro<span>@</span>correa:~$</a>
+
+      <nav aria-label="Menu principal">
+        <ul class="menu" id="menu">
+          <li><a href="index.html">Sobre mim</a></li>
+          <li><a href="formacao.html">Formação</a></li>
+          <li><a href="portfolio.html">Portfólio</a></li>
+          <li><a href="contato.html">Contato</a></li>
+        </ul>
+      </nav>
+
+      <div class="acoes">
+        <!-- alterna entre tema claro e escuro (ver js/script.js) -->
+        <button class="botao-icone" id="botao-tema" type="button" aria-label="Alternar tema">☀️</button>
+        <!-- abre/fecha o menu em telas pequenas -->
+        <button class="botao-icone botao-menu" id="botao-menu" type="button" aria-label="Abrir menu" aria-controls="menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Apresentação -->
+    <section class="apresentacao">
+      <div class="avatar" aria-hidden="true">PC</div>
+
+      <div>
+        <h1>Pedro Henrique Sardela Correa</h1>
+        <!-- as frases abaixo são "digitadas" pelo JavaScript -->
+        <p class="cargo"><span id="digitando" class="digitando"
+          data-frases="Segurança da Informação|Application Security|Red Team|Estudante de Ciência de Dados"></span></p>
+
+        <p>
+          Sou profissional de Segurança da Informação com foco em segurança ofensiva e
+          <strong>Application Security</strong>. Trabalho com testes de segurança em aplicações web e APIs,
+          análise de vulnerabilidades e apoio à gestão de identidades e acessos (IAM).
+          Também tenho experiência com monitoramento e triagem de alertas de segurança (SOC nível 1).
+        </p>
+
+        <ul class="dados-pessoais">
+          <li>📍 Votorantim – SP, Brasil</li>
+          <li>🎓 Ciência de Dados – UNINTER</li>
+          <li>🌐 Inglês B2</li>
+        </ul>
+
+        <div class="botoes">
+          <a class="botao" href="portfolio.html">Ver projetos</a>
+          <a class="botao botao--contorno" href="contato.html">Entrar em contato</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experiência profissional -->
+    <h2>Experiência profissional</h2>
+    <div class="linha-tempo">
+
+      <article class="cartao">
+        <span class="periodo">Atual</span>
+        <h3>AGX Software — Segurança da Informação (Red Team / Application Security)</h3>
+        <ul>
+          <li>Testes de segurança em aplicações web e APIs, com foco em autenticação, autorização e regras de negócio.</li>
+          <li>Análise e reporte de vulnerabilidades, com documentação clara para os times de desenvolvimento.</li>
+          <li>Apoio à gestão de identidades e acessos (IAM).</li>
+        </ul>
+
+        <!-- parte extra: começa escondida e aparece ao clicar em "Ver mais" -->
+        <ul id="mais-atividades">
+          <li>Aplicação de boas práticas de desenvolvimento seguro, como as recomendações da OWASP.</li>
+          <li>Criação de procedimentos e documentação dos testes realizados.</li>
+        </ul>
+        <button class="botao-texto" id="botao-ver-mais" type="button">Ver mais ▼</button>
+      </article>
+
+      <article class="cartao">
+        <span class="periodo">Nov/2025 – cargo anterior</span>
+        <h3>TeleOne — Desenvolvedor Full-Stack</h3>
+        <ul>
+          <li>Desenvolvimento e integração de ferramentas de apoio à área de segurança.</li>
+          <li>Apoio ao monitoramento e à triagem inicial de alertas de segurança (SOC nível 1).</li>
+          <li>Estudo de normas e frameworks de segurança, como ISO 27001 e NIST.</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Competências -->
+    <h2>Competências</h2>
+    <div class="grade">
+      <div class="cartao">
+        <h3>Segurança de aplicações</h3>
+        <div class="lista-etiquetas">
+          <span class="etiqueta">Aplicações web</span><span class="etiqueta">APIs REST</span>
+          <span class="etiqueta">OWASP Top 10</span><span class="etiqueta">Autenticação</span>
+          <span class="etiqueta">Autorização</span><span class="etiqueta">Regras de negócio</span>
+        </div>
+      </div>
+      <div class="cartao">
+        <h3>Vulnerabilidades e acessos</h3>
+        <div class="lista-etiquetas">
+          <span class="etiqueta">Testes de intrusão</span><span class="etiqueta">Análise de vulnerabilidades</span>
+          <span class="etiqueta">IAM</span><span class="etiqueta">RBAC</span>
+          <span class="etiqueta">JWT/OAuth2</span>
+        </div>
+      </div>
+      <div class="cartao">
+        <h3>Operações e governança</h3>
+        <div class="lista-etiquetas">
+          <span class="etiqueta">SOC nível 1</span><span class="etiqueta">Triagem de alertas</span>
+          <span class="etiqueta">ISO 27001</span><span class="etiqueta">NIST</span>
+          <span class="etiqueta">Documentação</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hobbies e interesses -->
+    <h2>Hobbies e interesses</h2>
+    <div class="grade">
+      <div class="cartao">
+        <div class="icone-hobby" aria-hidden="true">🎮</div>
+        <h3>Jogos</h3>
+        <p class="texto-suave">Gosto de jogos de RPG e ação — um dos motivos de ter criado uma API de reviews de jogos.</p>
+      </div>
+      <div class="cartao">
+        <div class="icone-hobby" aria-hidden="true">🛡️</div>
+        <h3>Segurança e tecnologia</h3>
+        <p class="texto-suave">Acompanho pesquisas de vulnerabilidades e testo novas ferramentas em laboratório próprio.</p>
+      </div>
+      <div class="cartao">
+        <div class="icone-hobby" aria-hidden="true">🧩</div>
+        <h3>Desafios de programação</h3>
+        <p class="texto-suave">Resolvo problemas de lógica e algoritmos, como os da plataforma Beecrowd.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="rodape">
+    <p>© <span id="ano">2026</span> Pedro Henrique Sardela Correa · Feito com HTML5, CSS3 e JavaScript</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

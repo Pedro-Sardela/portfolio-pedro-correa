@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Formação acadêmica, cursos e idiomas de Pedro Henrique Sardela Correa.">
+  <title>Formação | Pedro Correa</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Cabeçalho com o menu fixo, igual em todas as páginas -->
+  <header class="cabecalho">
+    <div class="cabecalho__conteudo">
+      <a href="index.html" class="logo">pedro<span>@</span>correa:~$</a>
+
+      <nav aria-label="Menu principal">
+        <ul class="menu" id="menu">
+          <li><a href="index.html">Sobre mim</a></li>
+          <li><a href="formacao.html">Formação</a></li>
+          <li><a href="portfolio.html">Portfólio</a></li>
+          <li><a href="contato.html">Contato</a></li>
+        </ul>
+      </nav>
+
+      <div class="acoes">
+        <button class="botao-icone" id="botao-tema" type="button" aria-label="Alternar tema">☀️</button>
+        <button class="botao-icone botao-menu" id="botao-menu" type="button" aria-label="Abrir menu" aria-controls="menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <h1 class="titulo-pagina">Formação</h1>
+    <p class="subtitulo">Formação acadêmica, idiomas e áreas de estudo.</p>
+
+    <!-- Formação acadêmica: da mais recente para a mais antiga -->
+    <h2>Formação acadêmica</h2>
+    <div class="linha-tempo">
+      <article class="cartao">
+        <span class="periodo">Previsão de conclusão: 2027</span>
+        <h3>Tecnólogo em Ciência de Dados <span class="status status--andamento">Em andamento</span></h3>
+        <p class="texto-suave">UNINTER – Centro Universitário Internacional</p>
+      </article>
+
+      <article class="cartao">
+        <span class="periodo">Concluído em 2025</span>
+        <h3>Tecnólogo em Análise e Desenvolvimento de Sistemas <span class="status status--concluido">Concluído</span></h3>
+        <p class="texto-suave">FATEC Sorocaba – Faculdade de Tecnologia de Sorocaba</p>
+      </article>
+
+      <article class="cartao">
+        <span class="periodo">Concluído em 2022</span>
+        <h3>Técnico em Mecatrônica <span class="status status--concluido">Concluído</span></h3>
+        <p class="texto-suave">ETEC Rubens de Faria e Souza – Sorocaba</p>
+      </article>
+    </div>
+
+    <!-- Idiomas: a barra de nível é animada pelo JavaScript (data-nivel em %) -->
+    <h2>Idiomas e certificação</h2>
+    <div class="grade">
+      <div class="cartao">
+        <h3>Português</h3>
+        <p class="texto-suave">Nativo</p>
+        <div class="nivel"><div class="nivel__barra" data-nivel="100"></div></div>
+      </div>
+      <div class="cartao">
+        <h3>Inglês</h3>
+        <p class="texto-suave">B2 (intermediário superior) no Quadro Europeu Comum (CEFR) — certificado pelo
+          TOEIC Listening &amp; Reading.</p>
+        <div class="nivel"><div class="nivel__barra" data-nivel="70"></div></div>
+      </div>
+    </div>
+
+    <!-- Normas e frameworks estudados na prática profissional -->
+    <h2>Estudos complementares</h2>
+    <div class="grade">
+      <div class="cartao">
+        <h3>Normas e frameworks de segurança</h3>
+        <p class="texto-suave">Estudo e aplicação de ISO/IEC 27001, NIST Cybersecurity Framework (CSF) e
+          NIST SP 800-53 em atividades de SOC e governança.</p>
+      </div>
+      <div class="cartao">
+        <h3>Desenvolvimento de software</h3>
+        <p class="texto-suave">Java com Spring Boot e Spring Security, JavaScript/TypeScript, React, Deno,
+          Python e bancos de dados relacionais (PostgreSQL).</p>
+      </div>
+      <div class="cartao">
+        <h3>Dados e BI</h3>
+        <p class="texto-suave">Tratamento de dados públicos e construção de painéis no Power BI, aplicados no
+          projeto de cobertura vacinal da Região de Sorocaba.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="rodape">
+    <p>© <span id="ano">2026</span> Pedro Henrique Sardela Correa · Feito com HTML5, CSS3 e JavaScript</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
