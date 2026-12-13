@@ -22,9 +22,8 @@ Currículo online desenvolvido para a Atividade Prática da disciplina **Fundame
 ## Funcionalidades em JavaScript
 
 - Alternância entre tema claro e escuro, salva no `localStorage`
-- Menu responsivo (botão ☰ em telas pequenas) e destaque da página atual
-- Efeito de digitação na apresentação e botão "Ver mais" para mostrar/esconder conteúdo
-- Barras de nível de idioma animadas ao aparecer na tela
+- Menu responsivo (botão ☰ em telas pequenas)
+- Botão "Ver mais" para mostrar/esconder parte da experiência profissional
 - Filtro de projetos por categoria
 - Validação do formulário de contato (campos obrigatórios e formato de e-mail) e modal de confirmação
 
