@@ -9,26 +9,26 @@
    Quando o JavaScript coloca a classe "tema-claro" no <body>,
    as variáveis mudam e o site inteiro troca de cor. */
 body {
-  --fundo: #0e1116;
-  --fundo-menu: #161b22;
-  --cartao: #1b212b;
-  --borda: #2b3340;
-  --texto: #e6e9ef;
-  --texto-suave: #9aa4b2;
-  --verde: #2fd47b;
-  --azul: #4aa8ff;
+  --fundo: #16131d;
+  --fundo-menu: #1d1927;
+  --cartao: #221d2e;
+  --borda: #362e47;
+  --texto: #ece9f3;
+  --texto-suave: #a39cb4;
+  --roxo: #a78bfa;          /* cor de destaque do site */
+  --texto-no-roxo: #16131d; /* cor do texto em cima do roxo */
   --erro: #ff6b6b;
 }
 
 body.tema-claro {
-  --fundo: #f5f7fa;
+  --fundo: #f7f6fa;
   --fundo-menu: #ffffff;
   --cartao: #ffffff;
-  --borda: #dde2ea;
-  --texto: #1a1f29;
-  --texto-suave: #5b6576;
-  --verde: #0f9d58;
-  --azul: #1f6fd1;
+  --borda: #e2deea;
+  --texto: #1f1b29;
+  --texto-suave: #5f586e;
+  --roxo: #6d28d9;
+  --texto-no-roxo: #ffffff;
   --erro: #d93636;
 }
 
@@ -49,7 +49,7 @@ body {
 }
 
 a {
-  color: var(--azul);
+  color: var(--roxo);
   text-decoration: none;
 }
 
@@ -111,7 +111,7 @@ main {
 .logo {
   font-weight: bold;
   font-size: 1.1rem;
-  color: var(--verde);
+  color: var(--roxo);
 }
 
 .menu {
@@ -135,8 +135,8 @@ main {
 
 /* item da página atual */
 .menu a.ativo {
-  background-color: var(--verde);
-  color: #0e1116;
+  background-color: var(--roxo);
+  color: var(--texto-no-roxo);
 }
 
 .acoes button {
@@ -194,10 +194,10 @@ main {
 .botao {
   display: inline-block;
   padding: 10px 20px;
-  border: 1px solid var(--verde);
+  border: 1px solid var(--roxo);
   border-radius: 8px;
-  background-color: var(--verde);
-  color: #0e1116;
+  background-color: var(--roxo);
+  color: var(--texto-no-roxo);
   font-weight: bold;
   font-size: 0.95rem;
   cursor: pointer;
@@ -210,7 +210,7 @@ main {
 
 .botao-contorno {
   background-color: transparent;
-  color: var(--verde);
+  color: var(--roxo);
 }
 
 
@@ -224,7 +224,7 @@ main {
 }
 
 .cargo {
-  color: var(--verde);
+  color: var(--roxo);
   font-weight: bold;
   margin-bottom: 16px;
 }
@@ -245,7 +245,7 @@ main {
 
 /* linha do tempo: cartões com uma linha à esquerda */
 .linha-tempo {
-  border-left: 2px solid var(--verde);
+  border-left: 2px solid var(--roxo);
   padding-left: 24px;
 }
 
@@ -255,7 +255,7 @@ main {
 
 .periodo {
   font-size: 0.85rem;
-  color: var(--azul);
+  color: var(--roxo);
 }
 
 /* lista extra da experiência: começa escondida */
@@ -266,7 +266,7 @@ main {
 .botao-texto {
   background: none;
   border: none;
-  color: var(--azul);
+  color: var(--roxo);
   font-size: 1rem;
   cursor: pointer;
   margin-top: 8px;
@@ -290,7 +290,7 @@ main {
 .nivel-barra {
   height: 8px;
   border-radius: 10px;
-  background-color: var(--verde);
+  background-color: var(--roxo);
 }
 
 .status {
@@ -301,11 +301,11 @@ main {
 }
 
 .status-andamento {
-  color: var(--azul);
+  color: var(--texto-suave);
 }
 
 .status-concluido {
-  color: var(--verde);
+  color: var(--roxo);
 }
 
 
@@ -326,8 +326,8 @@ main {
 }
 
 .filtro.ativo {
-  border-color: var(--verde);
-  color: var(--verde);
+  border-color: var(--roxo);
+  color: var(--roxo);
 }
 
 /* na página de projetos os cartões são mais largos (2 por linha) */
