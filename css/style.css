@@ -1,72 +1,55 @@
-/* =========================================================
-   Portfólio – Pedro Henrique Sardela Correa
-   Folha de estilo única, usada pelas 4 páginas do site.
-   CSS3 puro, sem frameworks.
-   ========================================================= */
+/* =====================================================
+   Portfólio - Pedro Henrique Sardela Correa
+   Arquivo de estilos usado por todas as páginas
+   ===================================================== */
 
-/* ---------- 1. Variáveis de tema ----------
-   As cores ficam em variáveis CSS. O tema escuro é o padrão;
-   o JavaScript adiciona a classe "tema-claro" no <html> para
-   trocar todas as cores de uma vez. */
-:root {
+
+/* ---------- Cores do site ----------
+   As cores ficam em variáveis. O tema escuro é o padrão.
+   Quando o JavaScript coloca a classe "tema-claro" no <body>,
+   as variáveis mudam e o site inteiro troca de cor. */
+body {
   --fundo: #0e1116;
-  --fundo-2: #161b22;
+  --fundo-menu: #161b22;
   --cartao: #1b212b;
   --borda: #2b3340;
   --texto: #e6e9ef;
   --texto-suave: #9aa4b2;
-  --destaque: #2fd47b;        /* verde "terminal" */
-  --destaque-2: #4aa8ff;      /* azul de apoio */
+  --verde: #2fd47b;
+  --azul: #4aa8ff;
   --erro: #ff6b6b;
-  --sombra: 0 8px 24px rgba(0, 0, 0, 0.35);
-  --raio: 12px;
-  --largura-max: 1080px;
-  --altura-menu: 64px;
-  --fonte: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
-  --fonte-mono: "Cascadia Code", Consolas, "Courier New", monospace;
 }
 
-:root.tema-claro {
+body.tema-claro {
   --fundo: #f5f7fa;
-  --fundo-2: #ffffff;
+  --fundo-menu: #ffffff;
   --cartao: #ffffff;
   --borda: #dde2ea;
   --texto: #1a1f29;
   --texto-suave: #5b6576;
-  --destaque: #0f9d58;
-  --destaque-2: #1f6fd1;
+  --verde: #0f9d58;
+  --azul: #1f6fd1;
   --erro: #d93636;
-  --sombra: 0 6px 18px rgba(20, 30, 50, 0.08);
 }
 
-/* ---------- 2. Reset básico ---------- */
-*,
-*::before,
-*::after {
+
+/* ---------- Estilos gerais ---------- */
+* {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
 body {
-  font-family: var(--fonte);
-  background: var(--fundo);
+  font-family: "Segoe UI", Arial, sans-serif;
+  background-color: var(--fundo);
   color: var(--texto);
   line-height: 1.6;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  /* espaço para o menu fixo não cobrir o conteúdo */
-  padding-top: var(--altura-menu);
-  transition: background 0.3s, color 0.3s;
+  padding-top: 64px; /* espaço para o menu fixo não cobrir o conteúdo */
 }
 
 a {
-  color: var(--destaque-2);
+  color: var(--azul);
   text-decoration: none;
 }
 
@@ -74,133 +57,8 @@ a:hover {
   text-decoration: underline;
 }
 
-img {
-  max-width: 100%;
-  display: block;
-}
-
-/* ---------- 3. Cabeçalho e menu fixo ---------- */
-.cabecalho {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: var(--altura-menu);
-  background: var(--fundo-2);
-  border-bottom: 1px solid var(--borda);
-  z-index: 100;
-}
-
-.cabecalho__conteudo {
-  max-width: var(--largura-max);
-  height: 100%;
-  margin: 0 auto;
-  padding: 0 20px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.logo {
-  font-family: var(--fonte-mono);
-  font-weight: 700;
-  color: var(--texto);
-  font-size: 1.05rem;
-}
-
-.logo span {
-  color: var(--destaque);
-}
-
-.logo:hover {
-  text-decoration: none;
-}
-
-.menu {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  list-style: none;
-}
-
-.menu a {
-  display: block;
-  padding: 8px 14px;
-  border-radius: 8px;
-  color: var(--texto-suave);
-  font-weight: 500;
-}
-
-.menu a:hover {
-  color: var(--texto);
-  background: var(--cartao);
-  text-decoration: none;
-}
-
-/* item da página atual (classe aplicada pelo JavaScript) */
-.menu a.ativo {
-  color: var(--fundo);
-  background: var(--destaque);
-}
-
-.acoes {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-/* botões redondos do tema e do menu mobile */
-.botao-icone {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  border: 1px solid var(--borda);
-  background: var(--cartao);
-  color: var(--texto);
-  font-size: 1.1rem;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.botao-icone:hover {
-  border-color: var(--destaque);
-}
-
-/* botão "hambúrguer": só aparece em telas pequenas */
-.botao-menu {
-  display: none;
-}
-
-/* ---------- 4. Estrutura geral das páginas ---------- */
-main {
-  flex: 1;
-  width: 100%;
-  max-width: var(--largura-max);
-  margin: 0 auto;
-  padding: 48px 20px 64px;
-}
-
-.titulo-pagina {
-  font-size: 2rem;
-  margin-bottom: 8px;
-}
-
-.titulo-pagina::before {
-  content: "> ";
-  color: var(--destaque);
-  font-family: var(--fonte-mono);
-}
-
-.subtitulo {
-  color: var(--texto-suave);
-  margin-bottom: 32px;
-}
-
 h2 {
-  font-size: 1.35rem;
+  font-size: 1.4rem;
   margin: 40px 0 16px;
 }
 
@@ -209,90 +67,166 @@ h3 {
   margin-bottom: 6px;
 }
 
-.cartao {
-  background: var(--cartao);
-  border: 1px solid var(--borda);
-  border-radius: var(--raio);
-  padding: 24px;
-  box-shadow: var(--sombra);
+main {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 48px 20px;
 }
 
-.grade {
-  display: grid;
-  gap: 20px;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+.titulo-pagina {
+  font-size: 2rem;
 }
 
-.etiqueta {
-  display: inline-block;
-  font-family: var(--fonte-mono);
-  font-size: 0.8rem;
-  padding: 3px 10px;
-  border-radius: 999px;
-  border: 1px solid var(--borda);
+.subtitulo {
   color: var(--texto-suave);
-  margin: 4px 6px 0 0;
-}
-
-.lista-etiquetas {
-  display: flex;
-  flex-wrap: wrap;
+  margin-bottom: 32px;
 }
 
 .texto-suave {
   color: var(--texto-suave);
 }
 
-.botao {
-  display: inline-block;
-  padding: 10px 20px;
-  border-radius: 8px;
-  border: 1px solid var(--destaque);
-  background: var(--destaque);
-  color: #0b0e13;
-  font-weight: 600;
-  font-size: 0.95rem;
-  cursor: pointer;
-  font-family: inherit;
+
+/* ---------- Cabeçalho e menu ---------- */
+.cabecalho {
+  position: fixed; /* o menu fica sempre visível no topo */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 64px;
+  background-color: var(--fundo-menu);
+  border-bottom: 1px solid var(--borda);
 }
 
-.botao:hover {
-  filter: brightness(1.1);
+.cabecalho-conteudo {
+  max-width: 1080px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-weight: bold;
+  font-size: 1.1rem;
+  color: var(--verde);
+}
+
+.menu {
+  display: flex;
+  list-style: none;
+  gap: 6px;
+}
+
+.menu a {
+  display: block;
+  padding: 8px 14px;
+  border-radius: 8px;
+  color: var(--texto-suave);
+}
+
+.menu a:hover {
+  background-color: var(--cartao);
+  color: var(--texto);
   text-decoration: none;
 }
 
-.botao--contorno {
-  background: transparent;
-  color: var(--destaque);
+/* item da página atual */
+.menu a.ativo {
+  background-color: var(--verde);
+  color: #0e1116;
 }
 
-/* ---------- 5. Página "Sobre mim" ---------- */
-/* bloco de apresentação: texto limitado para facilitar a leitura */
+.acoes button {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--borda);
+  background-color: var(--cartao);
+  color: var(--texto);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+/* o botão do menu só aparece no celular (ver o final do arquivo) */
+#botao-menu {
+  display: none;
+}
+
+
+/* ---------- Componentes usados em várias páginas ---------- */
+
+/* cartão: caixa com fundo, borda e cantos arredondados */
+.cartao {
+  background-color: var(--cartao);
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  padding: 24px;
+}
+
+/* grade de cartões: se ajusta sozinha ao tamanho da tela */
+.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.cartao ul {
+  margin: 12px 0 0 18px;
+}
+
+.cartao li {
+  margin-bottom: 6px;
+}
+
+.etiqueta {
+  display: inline-block;
+  font-size: 0.8rem;
+  padding: 2px 10px;
+  margin: 4px 4px 0 0;
+  border: 1px solid var(--borda);
+  border-radius: 20px;
+  color: var(--texto-suave);
+}
+
+.botao {
+  display: inline-block;
+  padding: 10px 20px;
+  border: 1px solid var(--verde);
+  border-radius: 8px;
+  background-color: var(--verde);
+  color: #0e1116;
+  font-weight: bold;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.botao:hover {
+  opacity: 0.85;
+  text-decoration: none;
+}
+
+.botao-contorno {
+  background-color: transparent;
+  color: var(--verde);
+}
+
+
+/* ---------- Página Sobre mim ---------- */
 .apresentacao {
   max-width: 820px;
 }
 
 .apresentacao h1 {
   font-size: 2.3rem;
-  line-height: 1.2;
 }
 
 .cargo {
-  font-family: var(--fonte-mono);
-  color: var(--destaque);
-  margin: 8px 0 16px;
-}
-
-/* efeito de cursor piscando no texto digitado pelo JS */
-.digitando::after {
-  content: "_";
-  animation: piscar 1s steps(1) infinite;
-}
-
-@keyframes piscar {
-  50% {
-    opacity: 0;
-  }
+  color: var(--verde);
+  font-weight: bold;
+  margin-bottom: 16px;
 }
 
 .dados-pessoais {
@@ -306,177 +240,142 @@ h3 {
 
 .botoes {
   display: flex;
-  flex-wrap: wrap;
   gap: 12px;
 }
 
-/* experiência: linha do tempo */
+/* linha do tempo: cartões com uma linha à esquerda */
 .linha-tempo {
-  border-left: 2px solid var(--borda);
+  border-left: 2px solid var(--verde);
   padding-left: 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
 }
 
 .linha-tempo .cartao {
-  position: relative;
-}
-
-.linha-tempo .cartao::before {
-  content: "";
-  position: absolute;
-  left: -32px;
-  top: 28px;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: var(--destaque);
-  border: 3px solid var(--fundo);
+  margin-bottom: 20px;
 }
 
 .periodo {
-  font-family: var(--fonte-mono);
   font-size: 0.85rem;
-  color: var(--destaque-2);
+  color: var(--azul);
 }
 
-.cartao ul {
-  margin: 12px 0 0 18px;
-}
-
-.cartao li + li {
-  margin-top: 6px;
-}
-
-/* conteúdo que abre/fecha (botão "ver mais") */
-.oculto {
+/* lista extra da experiência: começa escondida */
+#mais-atividades {
   display: none;
 }
 
 .botao-texto {
   background: none;
   border: none;
-  color: var(--destaque-2);
+  color: var(--azul);
+  font-size: 1rem;
   cursor: pointer;
-  font: inherit;
-  margin-top: 12px;
-  padding: 0;
+  margin-top: 8px;
 }
 
 .icone-hobby {
   font-size: 1.8rem;
-  margin-bottom: 8px;
 }
 
-/* ---------- 6. Página "Formação" ---------- */
+
+/* ---------- Página Formação ---------- */
+
+/* barra de nível dos idiomas */
 .nivel {
   height: 8px;
-  border-radius: 999px;
-  background: var(--borda);
-  overflow: hidden;
   margin-top: 10px;
+  border-radius: 10px;
+  background-color: var(--borda);
 }
 
-.nivel__barra {
-  height: 100%;
-  width: 0; /* o JavaScript anima até o valor do data-nivel */
-  background: linear-gradient(90deg, var(--destaque), var(--destaque-2));
-  transition: width 1.2s ease;
+.nivel-barra {
+  height: 8px;
+  border-radius: 10px;
+  background-color: var(--verde);
 }
 
 .status {
   font-size: 0.8rem;
-  font-weight: 600;
   padding: 2px 10px;
-  border-radius: 999px;
-  margin-left: 6px;
-  vertical-align: middle;
+  border-radius: 20px;
+  border: 1px solid;
 }
 
-.status--andamento {
-  color: var(--destaque-2);
-  border: 1px solid var(--destaque-2);
+.status-andamento {
+  color: var(--azul);
 }
 
-.status--concluido {
-  color: var(--destaque);
-  border: 1px solid var(--destaque);
+.status-concluido {
+  color: var(--verde);
 }
 
-/* ---------- 7. Página "Portfólio" ---------- */
+
+/* ---------- Página Portfólio ---------- */
 .filtros {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
   margin-bottom: 24px;
 }
 
 .filtro {
   padding: 6px 16px;
-  border-radius: 999px;
+  margin: 0 6px 6px 0;
   border: 1px solid var(--borda);
-  background: var(--cartao);
+  border-radius: 20px;
+  background-color: var(--cartao);
   color: var(--texto-suave);
+  font-size: 0.95rem;
   cursor: pointer;
-  font: inherit;
 }
 
-.filtro.ativo,
-.filtro:hover {
-  border-color: var(--destaque);
-  color: var(--destaque);
+.filtro.ativo {
+  border-color: var(--verde);
+  color: var(--verde);
 }
 
-/* cartões mais largos: 2 colunas no desktop, 1 no celular */
-.grade--projetos {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+/* na página de projetos os cartões são mais largos (2 por linha) */
+.grade-projetos {
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
 }
 
 .projeto {
   display: flex;
   flex-direction: column;
-  transition: transform 0.2s;
-}
-
-.projeto:hover {
-  transform: translateY(-4px);
 }
 
 .projeto p {
-  flex: 1;
+  flex: 1; /* empurra os links para o final do cartão */
   margin: 8px 0 12px;
   color: var(--texto-suave);
 }
 
-.projeto__links {
-  display: flex;
-  gap: 16px;
+.projeto-links {
   margin-top: 16px;
-  font-weight: 600;
+  font-weight: bold;
 }
 
-/* ---------- 8. Página "Contato" ---------- */
+.projeto-links a {
+  margin-right: 16px;
+}
+
+
+/* ---------- Página Contato ---------- */
 .contato {
   display: grid;
   grid-template-columns: 1fr 1.4fr;
   gap: 32px;
-  align-items: start;
 }
 
-.lista-contato {
+.cartao .lista-contato {
   list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  margin-top: 16px;
+  margin: 16px 0 0 0;
+}
+
+.lista-contato li {
+  margin-bottom: 14px;
 }
 
 .lista-contato strong {
   display: block;
   font-size: 0.85rem;
   color: var(--texto-suave);
-  font-weight: 500;
 }
 
 .campo {
@@ -485,138 +384,97 @@ h3 {
 
 .campo label {
   display: block;
-  font-weight: 600;
+  font-weight: bold;
   margin-bottom: 6px;
 }
 
 .campo input,
 .campo textarea {
   width: 100%;
-  padding: 12px 14px;
-  border-radius: 8px;
+  padding: 12px;
   border: 1px solid var(--borda);
-  background: var(--fundo);
+  border-radius: 8px;
+  background-color: var(--fundo);
   color: var(--texto);
-  font: inherit;
+  font-family: inherit;
+  font-size: 1rem;
 }
 
 .campo textarea {
-  min-height: 140px;
-  resize: vertical;
-}
-
-.campo input:focus,
-.campo textarea:focus {
-  outline: none;
-  border-color: var(--destaque-2);
-}
-
-/* estado de erro aplicado pelo JavaScript */
-.campo.invalido input,
-.campo.invalido textarea {
-  border-color: var(--erro);
+  height: 140px;
 }
 
 .mensagem-erro {
   display: block;
-  min-height: 1.2em;
-  margin-top: 4px;
   font-size: 0.85rem;
   color: var(--erro);
 }
 
-.contador {
-  float: right;
-  font-size: 0.8rem;
-  color: var(--texto-suave);
-  font-weight: 400;
-}
-
-/* ---------- 9. Modal de confirmação ---------- */
+/* modal: fundo escuro cobrindo a tela toda, começa escondido */
 .modal {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.6);
   display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
   align-items: center;
   justify-content: center;
-  padding: 20px;
-  z-index: 200;
 }
 
-.modal.aberto {
-  display: flex;
-}
-
-.modal__caixa {
-  max-width: 420px;
-  width: 100%;
+.modal-caixa {
+  max-width: 400px;
   text-align: center;
-  animation: surgir 0.25s ease;
 }
 
-.modal__icone {
-  font-size: 3rem;
-  color: var(--destaque);
-}
-
-.modal__caixa p {
+.modal-caixa p {
   margin: 8px 0 20px;
   color: var(--texto-suave);
 }
 
-@keyframes surgir {
-  from {
-    transform: scale(0.9);
-    opacity: 0;
-  }
-  to {
-    transform: scale(1);
-    opacity: 1;
-  }
-}
 
-/* ---------- 10. Rodapé ---------- */
+/* ---------- Rodapé ---------- */
 .rodape {
-  border-top: 1px solid var(--borda);
-  background: var(--fundo-2);
-  padding: 20px;
   text-align: center;
-  font-size: 0.9rem;
+  padding: 20px;
+  border-top: 1px solid var(--borda);
+  background-color: var(--fundo-menu);
   color: var(--texto-suave);
+  font-size: 0.9rem;
 }
 
-/* ---------- 11. Responsividade ----------
-   Abaixo de 760px o menu vira uma lista suspensa,
-   aberta e fechada pelo botão hambúrguer (JavaScript). */
+
+/* ---------- Celular (telas até 760px) ---------- */
 @media (max-width: 760px) {
-  .botao-menu {
-    display: inline-flex;
+  /* mostra o botão ☰ */
+  #botao-menu {
+    display: inline-block;
   }
 
+  /* o menu vira uma lista embaixo do cabeçalho e fica escondido */
   .menu {
-    position: absolute;
-    top: var(--altura-menu);
-    left: 0;
-    right: 0;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-    padding: 8px 12px 16px;
-    background: var(--fundo-2);
-    border-bottom: 1px solid var(--borda);
     display: none;
+    position: absolute;
+    top: 64px;
+    left: 0;
+    width: 100%;
+    flex-direction: column;
+    padding: 10px;
+    background-color: var(--fundo-menu);
+    border-bottom: 1px solid var(--borda);
   }
 
+  /* classe colocada pelo JavaScript quando o botão ☰ é clicado */
   .menu.aberto {
     display: flex;
   }
 
-  .menu a {
-    padding: 12px 14px;
+  .contato {
+    grid-template-columns: 1fr;
   }
 
-  .contato {
+  .grade-projetos {
     grid-template-columns: 1fr;
   }
 
@@ -624,7 +482,7 @@ h3 {
     font-size: 1.8rem;
   }
 
-  .titulo-pagina {
-    font-size: 1.6rem;
+  .botoes {
+    flex-direction: column;
   }
 }

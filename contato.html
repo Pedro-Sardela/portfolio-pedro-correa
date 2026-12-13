@@ -3,29 +3,31 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Entre em contato com Pedro Henrique Sardela Correa.">
   <title>Contato | Pedro Correa</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-  <!-- Cabeçalho com o menu fixo, igual em todas as páginas -->
+  <!-- Cabeçalho com o menu, igual em todas as páginas.
+       A classe "ativo" marca a página em que o usuário está. -->
   <header class="cabecalho">
-    <div class="cabecalho__conteudo">
-      <a href="index.html" class="logo">pedro<span>@</span>correa:~$</a>
+    <div class="cabecalho-conteudo">
+      <a href="index.html" class="logo">Pedro Correa</a>
 
-      <nav aria-label="Menu principal">
+      <nav>
         <ul class="menu" id="menu">
           <li><a href="index.html">Sobre mim</a></li>
           <li><a href="formacao.html">Formação</a></li>
           <li><a href="portfolio.html">Portfólio</a></li>
-          <li><a href="contato.html">Contato</a></li>
+          <li><a href="contato.html" class="ativo">Contato</a></li>
         </ul>
       </nav>
 
       <div class="acoes">
-        <button class="botao-icone" id="botao-tema" type="button" aria-label="Alternar tema">☀️</button>
-        <button class="botao-icone botao-menu" id="botao-menu" type="button" aria-label="Abrir menu" aria-controls="menu" aria-expanded="false">☰</button>
+        <!-- botão que troca o tema (claro/escuro) -->
+        <button id="botao-tema" type="button" title="Trocar tema">◐</button>
+        <!-- botão do menu, só aparece no celular -->
+        <button id="botao-menu" type="button" title="Menu">☰</button>
       </div>
     </div>
   </header>
@@ -42,33 +44,34 @@
           <li><strong>E-mail</strong>
             <a href="mailto:pedrohenriquecorreaaa@gmail.com">pedrohenriquecorreaaa@gmail.com</a></li>
           <li><strong>LinkedIn</strong>
-            <a href="https://www.linkedin.com/in/pedro-correa-b05426340" target="_blank" rel="noopener noreferrer">linkedin.com/in/pedro-correa-b05426340</a></li>
+            <a href="https://www.linkedin.com/in/pedro-correa-b05426340" target="_blank">linkedin.com/in/pedro-correa-b05426340</a></li>
           <li><strong>GitHub</strong>
-            <a href="https://github.com/Pedro-Sardela" target="_blank" rel="noopener noreferrer">github.com/Pedro-Sardela</a></li>
+            <a href="https://github.com/Pedro-Sardela" target="_blank">github.com/Pedro-Sardela</a></li>
           <li><strong>Localização</strong> Votorantim – SP, Brasil</li>
         </ul>
       </aside>
 
-      <!-- Formulário: "novalidate" desliga a validação do navegador,
-           pois a validação é feita em JavaScript (js/script.js).
-           O envio é apenas simulado. -->
+      <!-- Formulário de contato.
+           "novalidate" desliga a validação automática do navegador,
+           porque a validação é feita no JavaScript (js/script.js).
+           Os <span class="mensagem-erro"> recebem os textos de erro. -->
       <form class="cartao" id="form-contato" novalidate>
         <div class="campo">
           <label for="nome">Nome</label>
-          <input type="text" id="nome" name="nome" placeholder="Seu nome" autocomplete="name">
-          <span class="mensagem-erro" aria-live="polite"></span>
+          <input type="text" id="nome" placeholder="Seu nome">
+          <span class="mensagem-erro" id="erro-nome"></span>
         </div>
 
         <div class="campo">
           <label for="email">E-mail</label>
-          <input type="email" id="email" name="email" placeholder="usuario@dominio.com" autocomplete="email">
-          <span class="mensagem-erro" aria-live="polite"></span>
+          <input type="email" id="email" placeholder="usuario@dominio.com">
+          <span class="mensagem-erro" id="erro-email"></span>
         </div>
 
         <div class="campo">
-          <label for="mensagem">Mensagem <span class="contador" id="contador">0/500</span></label>
-          <textarea id="mensagem" name="mensagem" maxlength="500" placeholder="Escreva sua mensagem"></textarea>
-          <span class="mensagem-erro" aria-live="polite"></span>
+          <label for="mensagem">Mensagem</label>
+          <textarea id="mensagem" placeholder="Escreva sua mensagem"></textarea>
+          <span class="mensagem-erro" id="erro-mensagem"></span>
         </div>
 
         <button class="botao" type="submit">Enviar mensagem</button>
@@ -76,18 +79,18 @@
     </div>
   </main>
 
-  <!-- Modal exibido após o envio simulado -->
-  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
-    <div class="cartao modal__caixa">
-      <div class="modal__icone" aria-hidden="true">✔</div>
-      <h3 id="modal-titulo">Mensagem enviada com sucesso!</h3>
-      <p id="modal-texto"></p>
-      <button class="botao" id="modal-fechar" type="button">Fechar</button>
+  <!-- Janela (modal) que aparece depois do envio simulado.
+       Começa escondida pelo CSS e o JavaScript mostra. -->
+  <div class="modal" id="modal">
+    <div class="cartao modal-caixa">
+      <h3>Mensagem enviada com sucesso!</h3>
+      <p>Obrigado pelo contato. Responderei assim que possível.</p>
+      <button class="botao" id="fechar-modal" type="button">Fechar</button>
     </div>
   </div>
 
   <footer class="rodape">
-    <p>© <span id="ano">2026</span> Pedro Henrique Sardela Correa · Feito com HTML5, CSS3 e JavaScript</p>
+    <p>© 2026 Pedro Henrique Sardela Correa · Feito com HTML5, CSS3 e JavaScript</p>
   </footer>
 
   <script src="js/script.js"></script>

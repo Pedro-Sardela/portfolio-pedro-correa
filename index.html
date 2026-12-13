@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portfólio de Pedro Henrique Sardela Correa – Segurança da Informação, Application Security e Red Team.">
   <title>Sobre mim | Pedro Correa</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-  <!-- Cabeçalho com o menu fixo, igual em todas as páginas -->
+  <!-- Cabeçalho com o menu, igual em todas as páginas.
+       A classe "ativo" marca a página em que o usuário está. -->
   <header class="cabecalho">
-    <div class="cabecalho__conteudo">
-      <a href="index.html" class="logo">pedro<span>@</span>correa:~$</a>
+    <div class="cabecalho-conteudo">
+      <a href="index.html" class="logo">Pedro Correa</a>
 
-      <nav aria-label="Menu principal">
+      <nav>
         <ul class="menu" id="menu">
-          <li><a href="index.html">Sobre mim</a></li>
+          <li><a href="index.html" class="ativo">Sobre mim</a></li>
           <li><a href="formacao.html">Formação</a></li>
           <li><a href="portfolio.html">Portfólio</a></li>
           <li><a href="contato.html">Contato</a></li>
@@ -24,10 +24,10 @@
       </nav>
 
       <div class="acoes">
-        <!-- alterna entre tema claro e escuro (ver js/script.js) -->
-        <button class="botao-icone" id="botao-tema" type="button" aria-label="Alternar tema">☀️</button>
-        <!-- abre/fecha o menu em telas pequenas -->
-        <button class="botao-icone botao-menu" id="botao-menu" type="button" aria-label="Abrir menu" aria-controls="menu" aria-expanded="false">☰</button>
+        <!-- botão que troca o tema (claro/escuro) -->
+        <button id="botao-tema" type="button" title="Trocar tema">◐</button>
+        <!-- botão do menu, só aparece no celular -->
+        <button id="botao-menu" type="button" title="Menu">☰</button>
       </div>
     </div>
   </header>
@@ -37,9 +37,7 @@
     <section class="apresentacao">
       <div>
         <h1>Pedro Henrique Sardela Correa</h1>
-        <!-- as frases abaixo são "digitadas" pelo JavaScript -->
-        <p class="cargo"><span id="digitando" class="digitando"
-          data-frases="Segurança da Informação|Application Security|Red Team|Estudante de Ciência de Dados"></span></p>
+        <p class="cargo">Segurança da Informação | Application Security | Red Team</p>
 
         <p>
           Sou profissional de Segurança da Informação com foco em segurança ofensiva e
@@ -56,7 +54,7 @@
 
         <div class="botoes">
           <a class="botao" href="portfolio.html">Ver projetos</a>
-          <a class="botao botao--contorno" href="contato.html">Entrar em contato</a>
+          <a class="botao botao-contorno" href="contato.html">Entrar em contato</a>
         </div>
       </div>
     </section>
@@ -126,17 +124,17 @@
     <h2>Hobbies e interesses</h2>
     <div class="grade">
       <div class="cartao">
-        <div class="icone-hobby" aria-hidden="true">🎮</div>
+        <div class="icone-hobby">🎮</div>
         <h3>Jogos</h3>
         <p class="texto-suave">Gosto de jogos de RPG e ação — um dos motivos de ter criado uma API de reviews de jogos.</p>
       </div>
       <div class="cartao">
-        <div class="icone-hobby" aria-hidden="true">🛡️</div>
+        <div class="icone-hobby">🛡️</div>
         <h3>Segurança e tecnologia</h3>
         <p class="texto-suave">Acompanho pesquisas de vulnerabilidades e testo novas ferramentas em laboratório próprio.</p>
       </div>
       <div class="cartao">
-        <div class="icone-hobby" aria-hidden="true">🧩</div>
+        <div class="icone-hobby">🧩</div>
         <h3>Desafios de programação</h3>
         <p class="texto-suave">Resolvo problemas de lógica e algoritmos, como os da plataforma Beecrowd.</p>
       </div>
@@ -144,7 +142,7 @@
   </main>
 
   <footer class="rodape">
-    <p>© <span id="ano">2026</span> Pedro Henrique Sardela Correa · Feito com HTML5, CSS3 e JavaScript</p>
+    <p>© 2026 Pedro Henrique Sardela Correa · Feito com HTML5, CSS3 e JavaScript</p>
   </footer>
 
   <script src="js/script.js"></script>

@@ -3,29 +3,31 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Formação acadêmica, cursos e idiomas de Pedro Henrique Sardela Correa.">
   <title>Formação | Pedro Correa</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-  <!-- Cabeçalho com o menu fixo, igual em todas as páginas -->
+  <!-- Cabeçalho com o menu, igual em todas as páginas.
+       A classe "ativo" marca a página em que o usuário está. -->
   <header class="cabecalho">
-    <div class="cabecalho__conteudo">
-      <a href="index.html" class="logo">pedro<span>@</span>correa:~$</a>
+    <div class="cabecalho-conteudo">
+      <a href="index.html" class="logo">Pedro Correa</a>
 
-      <nav aria-label="Menu principal">
+      <nav>
         <ul class="menu" id="menu">
           <li><a href="index.html">Sobre mim</a></li>
-          <li><a href="formacao.html">Formação</a></li>
+          <li><a href="formacao.html" class="ativo">Formação</a></li>
           <li><a href="portfolio.html">Portfólio</a></li>
           <li><a href="contato.html">Contato</a></li>
         </ul>
       </nav>
 
       <div class="acoes">
-        <button class="botao-icone" id="botao-tema" type="button" aria-label="Alternar tema">☀️</button>
-        <button class="botao-icone botao-menu" id="botao-menu" type="button" aria-label="Abrir menu" aria-controls="menu" aria-expanded="false">☰</button>
+        <!-- botão que troca o tema (claro/escuro) -->
+        <button id="botao-tema" type="button" title="Trocar tema">◐</button>
+        <!-- botão do menu, só aparece no celular -->
+        <button id="botao-menu" type="button" title="Menu">☰</button>
       </div>
     </div>
   </header>
@@ -39,36 +41,36 @@
     <div class="linha-tempo">
       <article class="cartao">
         <span class="periodo">Previsão de conclusão: 2027</span>
-        <h3>Tecnólogo em Ciência de Dados <span class="status status--andamento">Em andamento</span></h3>
+        <h3>Tecnólogo em Ciência de Dados <span class="status status-andamento">Em andamento</span></h3>
         <p class="texto-suave">UNINTER – Centro Universitário Internacional</p>
       </article>
 
       <article class="cartao">
         <span class="periodo">Concluído em 2025</span>
-        <h3>Tecnólogo em Análise e Desenvolvimento de Sistemas <span class="status status--concluido">Concluído</span></h3>
+        <h3>Tecnólogo em Análise e Desenvolvimento de Sistemas <span class="status status-concluido">Concluído</span></h3>
         <p class="texto-suave">FATEC Sorocaba – Faculdade de Tecnologia de Sorocaba</p>
       </article>
 
       <article class="cartao">
         <span class="periodo">Concluído em 2022</span>
-        <h3>Técnico em Mecatrônica <span class="status status--concluido">Concluído</span></h3>
+        <h3>Técnico em Mecatrônica <span class="status status-concluido">Concluído</span></h3>
         <p class="texto-suave">ETEC Rubens de Faria e Souza – Sorocaba</p>
       </article>
     </div>
 
-    <!-- Idiomas: a barra de nível é animada pelo JavaScript (data-nivel em %) -->
+    <!-- Idiomas: a largura da barra verde mostra o nível -->
     <h2>Idiomas e certificação</h2>
     <div class="grade">
       <div class="cartao">
         <h3>Português</h3>
         <p class="texto-suave">Nativo</p>
-        <div class="nivel"><div class="nivel__barra" data-nivel="100"></div></div>
+        <div class="nivel"><div class="nivel-barra" style="width: 100%;"></div></div>
       </div>
       <div class="cartao">
         <h3>Inglês</h3>
         <p class="texto-suave">B2 (intermediário superior) no Quadro Europeu Comum (CEFR) — certificado pelo
           TOEIC Listening &amp; Reading.</p>
-        <div class="nivel"><div class="nivel__barra" data-nivel="70"></div></div>
+        <div class="nivel"><div class="nivel-barra" style="width: 70%;"></div></div>
       </div>
     </div>
 
@@ -94,7 +96,7 @@
   </main>
 
   <footer class="rodape">
-    <p>© <span id="ano">2026</span> Pedro Henrique Sardela Correa · Feito com HTML5, CSS3 e JavaScript</p>
+    <p>© 2026 Pedro Henrique Sardela Correa · Feito com HTML5, CSS3 e JavaScript</p>
   </footer>
 
   <script src="js/script.js"></script>

@@ -3,29 +3,31 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Projetos e trabalhos realizados por Pedro Henrique Sardela Correa.">
   <title>Portfólio | Pedro Correa</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-  <!-- Cabeçalho com o menu fixo, igual em todas as páginas -->
+  <!-- Cabeçalho com o menu, igual em todas as páginas.
+       A classe "ativo" marca a página em que o usuário está. -->
   <header class="cabecalho">
-    <div class="cabecalho__conteudo">
-      <a href="index.html" class="logo">pedro<span>@</span>correa:~$</a>
+    <div class="cabecalho-conteudo">
+      <a href="index.html" class="logo">Pedro Correa</a>
 
-      <nav aria-label="Menu principal">
+      <nav>
         <ul class="menu" id="menu">
           <li><a href="index.html">Sobre mim</a></li>
           <li><a href="formacao.html">Formação</a></li>
-          <li><a href="portfolio.html">Portfólio</a></li>
+          <li><a href="portfolio.html" class="ativo">Portfólio</a></li>
           <li><a href="contato.html">Contato</a></li>
         </ul>
       </nav>
 
       <div class="acoes">
-        <button class="botao-icone" id="botao-tema" type="button" aria-label="Alternar tema">☀️</button>
-        <button class="botao-icone botao-menu" id="botao-menu" type="button" aria-label="Abrir menu" aria-controls="menu" aria-expanded="false">☰</button>
+        <!-- botão que troca o tema (claro/escuro) -->
+        <button id="botao-tema" type="button" title="Trocar tema">◐</button>
+        <!-- botão do menu, só aparece no celular -->
+        <button id="botao-menu" type="button" title="Menu">☰</button>
       </div>
     </div>
   </header>
@@ -33,18 +35,18 @@
   <main>
     <h1 class="titulo-pagina">Portfólio</h1>
     <p class="subtitulo">Projetos acadêmicos e pessoais publicados no meu
-      <a href="https://github.com/Pedro-Sardela" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
+      <a href="https://github.com/Pedro-Sardela" target="_blank">GitHub</a>.</p>
 
     <!-- Botões de filtro: o JavaScript esconde os cartões que não
          têm a categoria escolhida no atributo data-categoria -->
-    <div class="filtros" role="group" aria-label="Filtrar projetos">
+    <div class="filtros">
       <button class="filtro ativo" type="button" data-filtro="todos">Todos</button>
       <button class="filtro" type="button" data-filtro="backend">Back-end / APIs</button>
       <button class="filtro" type="button" data-filtro="frontend">Front-end</button>
       <button class="filtro" type="button" data-filtro="dados">Dados</button>
     </div>
 
-    <div class="grade grade--projetos">
+    <div class="grade grade-projetos">
 
       <article class="cartao projeto" data-categoria="dados frontend">
         <h3>Cobertura Vacinal – Região de Sorocaba</h3>
@@ -53,9 +55,9 @@
         <div class="lista-etiquetas">
           <span class="etiqueta">React</span><span class="etiqueta">TypeScript</span><span class="etiqueta">Power BI</span>
         </div>
-        <div class="projeto__links">
-          <a href="https://bi-cobertura-vacinal-sorocaba.vercel.app/" target="_blank" rel="noopener noreferrer">Ver site ↗</a>
-          <a href="https://github.com/Pedro-Sardela/bi-cobertura-vacinal" target="_blank" rel="noopener noreferrer">Código ↗</a>
+        <div class="projeto-links">
+          <a href="https://bi-cobertura-vacinal-sorocaba.vercel.app/" target="_blank">Ver site ↗</a>
+          <a href="https://github.com/Pedro-Sardela/bi-cobertura-vacinal" target="_blank">Código ↗</a>
         </div>
       </article>
 
@@ -67,8 +69,8 @@
           <span class="etiqueta">Java 21</span><span class="etiqueta">Spring Boot</span>
           <span class="etiqueta">Spring Security</span><span class="etiqueta">PostgreSQL</span>
         </div>
-        <div class="projeto__links">
-          <a href="https://github.com/Pedro-Sardela/game-review-api" target="_blank" rel="noopener noreferrer">Código ↗</a>
+        <div class="projeto-links">
+          <a href="https://github.com/Pedro-Sardela/game-review-api" target="_blank">Código ↗</a>
         </div>
       </article>
 
@@ -80,9 +82,9 @@
         <div class="lista-etiquetas">
           <span class="etiqueta">HTML</span><span class="etiqueta">CSS</span><span class="etiqueta">JavaScript</span>
         </div>
-        <div class="projeto__links">
-          <a href="https://pedro-sardela.github.io/PWEBProjetoFinal/" target="_blank" rel="noopener noreferrer">Ver site ↗</a>
-          <a href="https://github.com/Pedro-Sardela/PWEBProjetoFinal" target="_blank" rel="noopener noreferrer">Código ↗</a>
+        <div class="projeto-links">
+          <a href="https://pedro-sardela.github.io/PWEBProjetoFinal/" target="_blank">Ver site ↗</a>
+          <a href="https://github.com/Pedro-Sardela/PWEBProjetoFinal" target="_blank">Código ↗</a>
         </div>
       </article>
 
@@ -93,8 +95,8 @@
         <div class="lista-etiquetas">
           <span class="etiqueta">React</span><span class="etiqueta">Vite</span><span class="etiqueta">JavaScript</span>
         </div>
-        <div class="projeto__links">
-          <a href="https://github.com/Pedro-Sardela/IntroducaoReact" target="_blank" rel="noopener noreferrer">Código ↗</a>
+        <div class="projeto-links">
+          <a href="https://github.com/Pedro-Sardela/IntroducaoReact" target="_blank">Código ↗</a>
         </div>
       </article>
 
@@ -104,7 +106,7 @@
   </main>
 
   <footer class="rodape">
-    <p>© <span id="ano">2026</span> Pedro Henrique Sardela Correa · Feito com HTML5, CSS3 e JavaScript</p>
+    <p>© 2026 Pedro Henrique Sardela Correa · Feito com HTML5, CSS3 e JavaScript</p>
   </footer>
 
   <script src="js/script.js"></script>
